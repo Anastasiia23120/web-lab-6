@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 1 — Варіант 10</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 1 (Варіант 10)</h1>
+
+      <script>
+        function getUserName() {
+          let name = prompt("Введіть ваше ім'я:");
+          if (name === null) {
+            return null;
+          }
+          name = name.trim();
+          while (name === "" || !isNaN(name)) {
+            name = prompt("Будь ласка, введіть коректне ім'я (текстом):");
+            if (name === null) {
+              return null;
+            }
+            name = name.trim();
+          }
+          return name;
+        }
+
+        function getBirthYear() {
+          const currentYear = new Date().getFullYear();
+          let input = prompt("Введіть ваш рік народження (наприклад, 2006):");
+          if (input === null) {
+            return null;
+          }
+
+          let year = Number(input.trim());
+          while (
+            input.trim() === "" ||
+            Number.isNaN(year) ||
+            !Number.isInteger(year) ||
+            year < 1900 ||
+            year > currentYear
+          ) {
+            input = prompt(
+              `Введіть коректний рік народження числом від 1900 до ${currentYear}:`,
+            );
+            if (input === null) {
+              return null;
+            }
+            year = Number(input.trim());
+          }
+          return year;
+        }
+
+        function calculateAge(birthYear) {
+          const currentYear = new Date().getFullYear();
+          return currentYear - birthYear;
+        }
+
+        const userName = getUserName();
+        if (userName === null) {
+          alert("Введення імені було скасовано.");
+          document.write(
+            '<p class="result-box">Введення скасовано користувачем.</p>',
+          );
+        } else {
+          const birthYear = getBirthYear();
+          if (birthYear === null) {
+            alert("Введення року народження було скасовано.");
+            document.write(
+              '<p class="result-box">Введення скасовано користувачем.</p>',
+            );
+          } else {
+            const age = calculateAge(birthYear);
+            alert(`Вітаємо, користувач ${userName}, Вам ${age} років.`);
+            document.write(
+              `<p class="result-box">Вітаємо, користувач ${userName}, Вам ${age} років</p>`,
+            );
+          }
+        }
+      </script>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffeaf2;
+  color: #4a152b;
+  margin: 0;
+  padding: 25px;
+}
+
+.wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #fff5f9;
+  padding: 25px 30px;
+  border-radius: 8px;
+  border: 1px solid #f2bfd3;
+  box-shadow: 0 2px 10px rgba(125, 29, 70, 0.08);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 24px;
+  color: #9e2a5a;
+}
+
+.subtitle {
+  color: #7d1d46;
+  margin-bottom: 20px;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-list li {
+  margin-bottom: 12px;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: #f7c6d9;
+  color: #7d1d46;
+  border: 1px solid #e89bb9;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nav-list a:hover {
+  background-color: #f2a9c6;
+  border-color: #d97ca2;
+}
+
+.result-box {
+  margin-top: 15px;
+  padding: 15px;
+  border-left: 4px solid #d97ca2;
+  background-color: #fde8f0;
+  color: #5c1a36;
+  border-radius: 4px;
+}
+
+.rgb-paragraph {
+  padding: 14px 18px;
+  margin: 10px 0;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+table.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: #ffffff;
+}
+
+table.products-table th,
+table.products-table td {
+  border: 1px solid #e0cbe1;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+table.products-table th {
+  background-color: #3b1e33;
+  color: #ffffff;
+}
+
+table.products-table tr:nth-child(even) td {
+  background-color: #fcf8fb;
+}
+
+table.products-table tr.total-row td {
+  background-color: #f0e2ef;
+  font-weight: bold;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #9e2a5a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}

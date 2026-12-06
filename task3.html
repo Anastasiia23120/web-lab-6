@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 3 — Таблиця товарів</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 3 — Перелік товарів</h1>
+
+      <script>
+        const products = [
+          { code: "PRD-101", name: "Бездротова миша", price: 650, quantity: 4 },
+          {
+            code: "PRD-102",
+            name: "Механічна клавіатура",
+            price: 1850,
+            quantity: 2,
+          },
+          {
+            code: "PRD-103",
+            name: "USB-C хаб 7-в-1",
+            price: 1120,
+            quantity: 3,
+          },
+          {
+            code: "PRD-104",
+            name: "Килимок для миші XL",
+            price: 420,
+            quantity: 5,
+          },
+          {
+            code: "PRD-105",
+            name: "Підставка для ноутбука",
+            price: 980,
+            quantity: 2,
+          },
+        ];
+
+        function calculateItemTotal(item) {
+          return item.price * item.quantity;
+        }
+
+        function calculateGrandTotal(items) {
+          let total = 0;
+          for (let i = 0; i < items.length; i++) {
+            total += calculateItemTotal(items[i]);
+          }
+          return total;
+        }
+
+        function renderProductsTable(items) {
+          let html = '<table class="products-table">';
+          html +=
+            "<thead><tr>" +
+            "<th>Код</th>" +
+            "<th>Найменування</th>" +
+            "<th>Ціна за од., грн</th>" +
+            "<th>Кількість</th>" +
+            "<th>Сума, грн</th>" +
+            "</tr></thead><tbody>";
+
+          for (let i = 0; i < items.length; i++) {
+            const item = items[i];
+            const itemTotal = calculateItemTotal(item);
+            html +=
+              "<tr>" +
+              `<td>${item.code}</td>` +
+              `<td>${item.name}</td>` +
+              `<td>${item.price.toFixed(2)}</td>` +
+              `<td>${item.quantity}</td>` +
+              `<td>${itemTotal.toFixed(2)}</td>` +
+              "</tr>";
+          }
+
+          const grandTotal = calculateGrandTotal(items);
+          html +=
+            '<tr class="total-row">' +
+            '<td colspan="4">Всього</td>' +
+            `<td>${grandTotal.toFixed(2)}</td>` +
+            "</tr>";
+
+          html += "</tbody></table>";
+          document.write(html);
+        }
+
+        renderProductsTable(products);
+      </script>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+  </body>
+</html>

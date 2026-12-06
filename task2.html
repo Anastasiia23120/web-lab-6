@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 2 — Варіант 10</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 2 (Варіант 10)</h1>
+
+      <script>
+        function getRandomByte() {
+          return Math.floor(Math.random() * 256);
+        }
+
+        function getRandomRgbColor() {
+          const r = getRandomByte();
+          const g = getRandomByte();
+          const b = getRandomByte();
+          return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function renderParagraphs(count) {
+          for (let i = 1; i <= count; i++) {
+            const color = getRandomRgbColor();
+            document.write(
+              `<p class="rgb-paragraph" style="background-color: ${color};">Абзац ${i}</p>`,
+            );
+          }
+        }
+
+        renderParagraphs(5);
+      </script>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+  </body>
+</html>
